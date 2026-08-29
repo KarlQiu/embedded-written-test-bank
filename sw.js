@@ -1,4 +1,4 @@
-const CACHE_VERSION = "2026.08.29.2";
+const CACHE_VERSION = "2026.08.29.3";
 const CACHE = `written-selftest-${CACHE_VERSION}`;
 const CORE = [
   "./", "./index.html", "./styles.css", "./config.js", "./app.js",

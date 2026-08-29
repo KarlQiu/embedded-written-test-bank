@@ -1,7 +1,7 @@
 window.QUIZ_DATA = {
   "schemaVersion": 1,
-  "buildId": "2026.08.29.2",
-  "buildVersion": "2026.08.29.2",
+  "buildId": "2026.08.29.3",
+  "buildVersion": "2026.08.29.3",
   "meta": {
     "title": "嵌入式笔试知识点自测",
     "sourceCount": 11,

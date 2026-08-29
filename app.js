@@ -252,7 +252,15 @@
       : "";
     $("warningBlock").hidden = !question.parseWarnings.length;
     $("sourceLink").textContent = question.source.file;
-    $("sourceLink").href = `../../笔试知识点自测pdf/${encodeURIComponent(question.source.file)}`;
+    const canOpenLocalSource = location.protocol === "file:" || ["127.0.0.1", "localhost"].includes(location.hostname);
+    if (canOpenLocalSource) {
+      $("sourceLink").href = `../../笔试知识点自测pdf/${encodeURIComponent(question.source.file)}`;
+      $("sourceLink").title = "打开本地来源 PDF";
+    } else {
+      $("sourceLink").removeAttribute("href");
+      $("sourceLink").removeAttribute("target");
+      $("sourceLink").title = "原始 PDF 未公开，仅显示来源信息";
+    }
     $("pageLabel").textContent = `PDF 第 ${question.source.page} 页`;
     $("prevButton").disabled = index === 0;
     $("nextButton").disabled = index === questions.length - 1;
