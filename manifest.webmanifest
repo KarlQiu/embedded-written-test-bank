@@ -1,0 +1,14 @@
+{
+  "name": "笔试知识点自测",
+  "short_name": "笔试自测",
+  "description": "嵌入式校招笔试与面试知识点自测",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e9",
+  "theme_color": "#153d34",
+  "icons": [
+    {"src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

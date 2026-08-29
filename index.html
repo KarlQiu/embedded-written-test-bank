@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153d34">
+  <meta name="description" content="由 11 份本地 PDF 整理的嵌入式笔试知识点自测题库">
+  <title>笔试知识点自测</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="loginGate" class="gate" hidden>
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">题</div>
+      <p class="eyebrow">LOCAL QUESTION BANK</p>
+      <h1>笔试知识点自测</h1>
+      <p class="muted">431 道题 · 11 份 PDF · 本地保存进度</p>
+      <label for="password">访问口令</label>
+      <div class="password-row">
+        <input id="password" type="password" autocomplete="current-password" placeholder="请输入口令">
+        <button type="button" id="togglePassword" class="ghost small">显示</button>
+      </div>
+      <p id="loginError" class="form-error" aria-live="polite"></p>
+      <button class="primary wide" type="submit">开始刷题</button>
+      <p class="fine-print">提示：这是静态网页的轻量入口，不等同于服务器账号鉴权。</p>
+    </form>
+  </div>
+
+  <div id="app" class="app-shell" hidden>
+    <header class="topbar">
+      <button id="menuButton" class="icon-button mobile-only" aria-label="打开题目目录">☰</button>
+      <a href="#/" class="brand">
+        <span class="brand-mark mini">题</span>
+        <span><strong>笔试知识点自测</strong><small id="headerMeta">加载中…</small></span>
+      </a>
+      <div class="top-actions">
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索题目、答案或知识点" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </label>
+        <button id="settingsButton" class="icon-button" aria-label="阅读设置">Aa</button>
+      </div>
+    </header>
+
+    <div id="searchPanel" class="search-panel" hidden>
+      <div class="search-head"><strong>搜索结果</strong><span id="searchCount"></span></div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <div class="workspace">
+      <div id="scrim" class="scrim" hidden></div>
+      <aside id="sidebar" class="sidebar" aria-label="题目目录">
+        <div class="side-summary">
+          <div><span id="progressText">0 / 431</span><small>已掌握</small></div>
+          <div class="progress-track"><i id="progressBar"></i></div>
+          <div class="filters" role="group" aria-label="题目筛选">
+            <button class="filter active" data-filter="all">全部</button>
+            <button class="filter" data-filter="review">待复习</button>
+            <button class="filter" data-filter="favorite">收藏</button>
+          </div>
+        </div>
+        <nav id="outline" class="outline"></nav>
+      </aside>
+
+      <main id="main" class="main">
+        <section id="welcome" class="welcome">
+          <p class="eyebrow">READY WHEN YOU ARE</p>
+          <h1>从一道题开始，把薄弱点变清楚。</h1>
+          <p>选择左侧章节，或继续上次的进度。答案、必要解析和来源页码都在题目下方。</p>
+          <div class="welcome-actions">
+            <button id="continueButton" class="primary">继续上次刷题</button>
+            <button id="randomButton" class="secondary">随机来一题</button>
+          </div>
+          <div id="topicCards" class="topic-cards"></div>
+        </section>
+
+        <article id="questionView" class="question-view" hidden>
+          <div class="breadcrumbs" id="breadcrumbs"></div>
+          <div class="question-heading">
+            <div>
+              <span id="questionIndex" class="question-index"></span>
+              <h1 id="questionTitle"></h1>
+            </div>
+            <button id="favoriteButton" class="round-action" aria-label="收藏本题" title="收藏">☆</button>
+          </div>
+          <pre id="questionStem" class="question-stem"></pre>
+          <div id="choices" class="choices"></div>
+          <div id="selfNoteWrap" class="self-note-wrap" hidden>
+            <label for="selfNote">先写下你的回答（仅保存在本机）</label>
+            <textarea id="selfNote" rows="4" placeholder="用自己的话回答，再与参考答案对照…"></textarea>
+          </div>
+          <div class="answer-actions">
+            <button id="submitButton" class="primary" hidden>提交答案</button>
+            <button id="revealButton" class="secondary">查看参考答案</button>
+            <span id="gradeResult" class="grade-result" aria-live="polite"></span>
+          </div>
+          <section id="answerPanel" class="answer-panel" hidden>
+            <div class="answer-label-row">
+              <span>参考答案</span>
+              <span id="originBadge" class="origin-badge"></span>
+            </div>
+            <div id="answerText" class="prose"></div>
+            <div id="explanationBlock" class="answer-block" hidden>
+              <h2>要害解析</h2>
+              <div id="explanationText" class="prose"></div>
+            </div>
+            <div id="relatedBlock" class="answer-block related" hidden>
+              <h2>顺手记住</h2>
+              <div id="relatedText" class="prose"></div>
+            </div>
+            <div id="warningBlock" class="source-warning" hidden></div>
+          </section>
+          <div class="self-check" id="selfCheck" hidden>
+            <span>这题掌握得怎么样？</span>
+            <button data-mark="review">还需复习</button>
+            <button data-mark="mastered">已经掌握</button>
+          </div>
+          <footer class="source-line">
+            <a id="sourceLink" target="_blank" rel="noreferrer"></a>
+            <span id="pageLabel"></span>
+          </footer>
+        </article>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="题目导航">
+      <button id="prevButton">← 上一题</button>
+      <button id="outlineButton">目录</button>
+      <button id="nextButton">下一题 →</button>
+    </nav>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog">
+      <div class="dialog-head"><h2>阅读设置</h2><button value="cancel" class="icon-button">×</button></div>
+      <label>字体大小 <output id="fontOutput"></output><input id="fontSize" type="range" min="15" max="23" step="1"></label>
+      <label>行间距 <output id="lineOutput"></output><input id="lineHeight" type="range" min="1.45" max="2" step="0.05"></label>
+      <div class="setting-row"><span>深色模式</span><button type="button" id="themeToggle" class="secondary">切换</button></div>
+      <button id="logoutButton" type="button" class="danger-text">退出访问</button>
+    </form>
+  </dialog>
+
+  <noscript>此刷题网页需要启用 JavaScript。</noscript>
+  <script src="./config.js"></script>
+  <script src="./data/questions.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
